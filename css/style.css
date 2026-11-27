@@ -1,3 +1,5 @@
+/* Comfortaa 400/700 (cyrillic + latin) */
+/* comfortaa-cyrillic-400-normal */
 @font-face {
   font-family: 'Comfortaa';
   font-style: normal;
@@ -7,6 +9,7 @@
   unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
 
+/* comfortaa-latin-400-normal */
 @font-face {
   font-family: 'Comfortaa';
   font-style: normal;
@@ -16,6 +19,7 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
+/* comfortaa-cyrillic-700-normal */
 @font-face {
   font-family: 'Comfortaa';
   font-style: normal;
@@ -25,6 +29,7 @@
   unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
 
+/* comfortaa-latin-700-normal */
 @font-face {
   font-family: 'Comfortaa';
   font-style: normal;
@@ -34,6 +39,8 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
+/* Oswald 400/600/700 (cyrillic + latin) */
+/* oswald-cyrillic-400-normal */
 @font-face {
   font-family: 'Oswald';
   font-style: normal;
@@ -43,6 +50,7 @@
   unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
 
+/* oswald-latin-400-normal */
 @font-face {
   font-family: 'Oswald';
   font-style: normal;
@@ -52,6 +60,7 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
+/* oswald-cyrillic-600-normal */
 @font-face {
   font-family: 'Oswald';
   font-style: normal;
@@ -61,6 +70,7 @@
   unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
 
+/* oswald-latin-600-normal */
 @font-face {
   font-family: 'Oswald';
   font-style: normal;
@@ -70,6 +80,7 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
+/* oswald-cyrillic-700-normal */
 @font-face {
   font-family: 'Oswald';
   font-style: normal;
@@ -79,6 +90,7 @@
   unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
 
+/* oswald-latin-700-normal */
 @font-face {
   font-family: 'Oswald';
   font-style: normal;
@@ -89,21 +101,36 @@
 }
 
 
+/* =========================================================
+   БАЗА
+   ========================================================= */
 
 :root {
   --bg-base: rgb(21, 21, 21);
   --main-text: rgb(223, 216, 209);
+
+  /* Основной акцент сайта */
   --accent-yellow: rgb(241, 198, 66);
   --accent-blue: rgb(72, 195, 232);
   --accent-pink: rgb(232, 72, 171);
   --accent-purple: rgb(133, 72, 232);
   --accent-green: rgb(72, 232, 152);
+
+  /* Подложка карточек, пока картинка грузится */
   --card-bg: rgba(223, 216, 209, 0.1);
+
+  /* Тот же цвет, что --card-bg поверх фона, только непрозрачный:
+     для плашек, которые лежат на картинке */
   --card-solid: rgb(41, 41, 40);
+
+  /* Обводка заголовков цветом фона */
   --outline: var(--bg-base);
+
+  /* Скорость анимаций при наведении */
   --ease: ease;
   --fast: 0.25s;
   --slow: 0.35s;
+
   --radius-card: 18px;
 }
 
@@ -162,6 +189,8 @@ html.modal-open {
   overflow: hidden;
 }
 
+/* Никаких белых рамок при клике мышкой.
+   Жёлтая рамка появляется только при переходе по Tab с клавиатуры. */
 :focus {
   outline: none;
 }
@@ -171,6 +200,7 @@ html.modal-open {
   outline-offset: 4px;
 }
 
+/* Жёлтая обводка при наведении у всех кнопок и карточек */
 .illustration-card:hover,
 .gallery-card:hover,
 .filter-btn:hover,
@@ -185,6 +215,14 @@ html.modal-open {
   outline-offset: 4px;
 }
 
+
+/* =========================================================
+   ОБВОДКА ЗАГОЛОВКОВ
+   Одна обводка цветом фона для всех заголовков, подписи,
+   и пунктов хедера. paint-order рисует обводку
+   под буквами, поэтому толщина не съедает сами буквы.
+   ========================================================= */
+
 .about-title,
 .section-title,
 .project-title,
@@ -192,6 +230,13 @@ html.modal-open {
   -webkit-text-stroke: 0.2em var(--outline);
   paint-order: stroke fill;
 }
+
+
+/* =========================================================
+   ХЕДЕР
+   Текст без подложки. Слева ссылки на страницы,
+   справа ссылки, которые прокручивают главную до раздела.
+   ========================================================= */
 
 .site-header {
   position: absolute;
@@ -236,19 +281,24 @@ html.modal-open {
 .nav-link:nth-child(4n+2) { color: var(--accent-purple); }
 .nav-link:nth-child(4n+3) { color: var(--accent-green); }
 .nav-link:nth-child(4n)   { color: var(--accent-blue); }
+
 .nav-link:nth-child(4n+1):hover { color: var(--accent-green); }
 .nav-link:nth-child(4n+2):hover { color: var(--accent-yellow); }
 .nav-link:nth-child(4n+3):hover { color: var(--accent-pink); }
 .nav-link:nth-child(4n):hover   { color: var(--accent-purple); }
+
+/* Справа цвета продолжают ряд, чтобы «Прайс» не совпадал с «Главная» */
 .nav-right .nav-link:nth-child(4n+1) { color: var(--accent-green); }
 .nav-right .nav-link:nth-child(4n+2) { color: var(--accent-blue); }
 .nav-right .nav-link:nth-child(4n+3) { color: var(--accent-pink); }
 .nav-right .nav-link:nth-child(4n)   { color: var(--accent-purple); }
+
 .nav-right .nav-link:nth-child(4n+1):hover { color: var(--accent-pink); }
 .nav-right .nav-link:nth-child(4n+2):hover { color: var(--accent-purple); }
 .nav-right .nav-link:nth-child(4n+3):hover { color: var(--accent-green); }
 .nav-right .nav-link:nth-child(4n):hover   { color: var(--accent-yellow); }
 
+/* При прокрутке к разделу оставляем место под висящий заголовок */
 .image-section {
   scroll-margin-top: 96px;
 }
@@ -268,6 +318,13 @@ html.modal-open {
   }
 }
 
+
+/* =========================================================
+   ГРИД-СИСТЕМА СТРАНИЦЫ
+   12 колонок на всю ширину main (за вычетом отступов по бокам).
+   Каждая секция сама решает, сколько колонок ей занять через grid-column.
+   ========================================================= */
+
 .page-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -275,6 +332,14 @@ html.modal-open {
   padding: 0 5vw 96px;
   box-sizing: border-box;
 }
+
+
+/* =========================================================
+   ОБО МНЕ
+   Занимает весь первый экран: слева подпись и текст, справа персона.
+   Текст заезжает на картинку на одно и то же расстояние
+   на любом мониторе. Внизу стрелка, что дальше есть ещё.
+   ========================================================= */
 
 .about_me {
   --overlap: 96px;
@@ -285,10 +350,12 @@ html.modal-open {
   padding: 112px 0 128px;
   box-sizing: border-box;
   display: grid;
+  /* слева ширина по тексту, справа всё остальное под персону */
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
 }
 
+/* Текст поверх картинки */
 .about-body {
   grid-column: 1;
   grid-row: 1;
@@ -297,6 +364,9 @@ html.modal-open {
   padding-left: 5vw;
 }
 
+/* Место под персону. Начинается чуть раньше конца текста,
+   поэтому текст на неё заезжает. Высота почти во весь экран.
+   Если захочешь картинку на весь фон, это делается тут же. */
 .persona-slot {
   grid-column: 2;
   grid-row: 1;
@@ -328,6 +398,7 @@ html.modal-open {
   justify-items: start;
 }
 
+/* Подпись: пока текстом, потом заменится на svg */
 .signature {
   margin: 0 0 16px;
   rotate: -5deg;
@@ -347,6 +418,9 @@ html.modal-open {
   margin: 0 0 8px;
 }
 
+/* Плашка цветом фона под подзаголовком и текстом, как обводка
+   у заголовков, только блоком. Сдвинута влево на свой отступ,
+   чтобы сам текст стоял ровно под заголовком. */
 .about-plate {
   background: var(--bg-base);
   border-radius: 12px;
@@ -370,6 +444,7 @@ html.modal-open {
   text-wrap: pretty;
 }
 
+/* Плашки программ */
 .skill-list {
   display: flex;
   flex-wrap: wrap;
@@ -390,6 +465,9 @@ html.modal-open {
   padding: 12px 20px;
 }
 
+/* Фон первого экрана: на всю ширину окна и всю высоту экрана,
+   заходит и под хедер. Картинка заполняет место целиком, лишнее по краям
+   обрезается. Прижата вправо, чтобы персона не обрезалась на узких мониторах. */
 .hero-bg {
   position: absolute;
   top: 0;
@@ -409,6 +487,9 @@ html.modal-open {
   object-position: right center;
 }
 
+/* Стрелка внизу первого экрана: намёк, что дальше есть ещё.
+   Мягко покачивается, по клику прокручивает к иллюстрациям,
+   после прокрутки исчезает. */
 .scroll-hint {
   position: absolute;
   left: calc(50% - 28px);
@@ -451,6 +532,8 @@ html.modal-open {
 }
 
 @media (max-width: 900px) {
+  /* На телефоне первый экран тоже во всю высоту: текст сверху,
+     ниже видно картинку фона */
   .about_me {
     grid-template-columns: 1fr;
     row-gap: 32px;
@@ -458,6 +541,7 @@ html.modal-open {
     padding: 96px 0 128px;
   }
 
+  /* на вертикальном экране центр картинки, а не правый край */
   .hero-bg img {
     object-position: center;
   }
@@ -487,6 +571,17 @@ html.modal-open {
   }
 }
 
+
+/* =========================================================
+   «ПРИЛЕПЛЕНИЕ» ЗАГОЛОВКОВ
+   Когда заголовок-наклейка появляется на экране, он один раз
+   шлёпается на место: падает крупным и повёрнутым, чуть
+   пружинит и встаёт. Подпись делает то же при открытии страницы.
+   Запускает скрипт (класс slapping), см. main.js.
+   ========================================================= */
+
+/* Пока заголовок не долетел до экрана, его не видно.
+   У кого в системе выключена анимация, всё видно сразу. */
 @media (prefers-reduced-motion: no-preference) {
   .js .section-title:not(.slapped),
   .js .signature:not(.slapped) {
@@ -506,6 +601,13 @@ html.modal-open {
   100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
+
+/* =========================================================
+   АНИМАЦИЯ ЗАГОЛОВКОВ (wiggle)
+   Стоит после «прилепления», чтобы покачивание при наведении
+   всегда срабатывало.
+   ========================================================= */
+
 .wiggle-title.wiggle {
   animation: wiggle 1s ease-in-out;
 }
@@ -518,6 +620,11 @@ html.modal-open {
   100% { transform: rotate(0deg); }
 }
 
+
+/* =========================================================
+   ГАЛЕРЕИ (Иллюстрации / Концепт-арт, общая разметка)
+   ========================================================= */
+
 .image-section {
   position: relative;
   grid-column: 1 / -1;
@@ -529,6 +636,8 @@ html.modal-open {
   margin-top: 128px;
 }
 
+/* Заголовок-наклейка: наклонён и налезает на верх галереи.
+   Отступ в em, поэтому нахлёст одинаковый на любой высоте экрана. */
 .section-title {
   z-index: 10;
   position: absolute;
@@ -561,6 +670,8 @@ html.modal-open {
   height: 60vh;
 }
 
+/* Концепт-арт висит справа, для баланса с «Иллюстрациями» слева.
+   Наклон зеркальный. */
 #concept .section-title {
   left: auto;
   right: 0;
@@ -584,6 +695,7 @@ html.modal-open {
   grid-template-columns: 1fr 1fr 1fr;
 }
 
+/* Точки фокуса кадра для конкретных карточек */
 .row-1 .illustration-card:first-child .illustration-img,
 .row-3 .illustration-card:first-child .illustration-img {
   object-position: left top;
@@ -624,6 +736,7 @@ html.modal-open {
   transform: scale(1.08);
 }
 
+/* Подпись-заглушка, видна только если картинка не загрузилась */
 .photo-label {
   font-family: 'Oswald', sans-serif;
   font-size: 32px;
@@ -632,6 +745,7 @@ html.modal-open {
   pointer-events: none;
 }
 
+/* Карточка-ссылка "В галерею" */
 .card-link {
   flex-direction: column;
   gap: 8px;
@@ -662,6 +776,12 @@ html.modal-open {
   transform: translateX(6px);
 }
 
+
+/* =========================================================
+   СЕЛЕКТОР ПРОЕКТОВ (сейчас скрыт в index.html)
+   Горизонтальная лента карточек, крутится колесиком.
+   ========================================================= */
+
 .project-images {
   position: relative;
   grid-column: 1 / -1;
@@ -669,6 +789,7 @@ html.modal-open {
   box-sizing: border-box;
 }
 
+/* тот же заголовок, что у Иллюстраций, но наклон в другую сторону */
 .project-images .section-title {
   rotate: 4deg;
 }
@@ -729,6 +850,13 @@ html.modal-open {
   display: block;
 }
 
+
+/* =========================================================
+   АДАПТИВ ГЛАВНОЙ: ≤ 720px
+   Плитки встают в одну колонку и получают нормальную
+   пропорцию 4:3 вместо узких полосок.
+   ========================================================= */
+
 @media (max-width: 720px) {
   .illustration-gallery,
   #concept .illustration-gallery {
@@ -756,6 +884,7 @@ html.modal-open {
     min-height: 96px;
   }
 
+  /* В одну строку, размер подстраивается под ширину телефона */
   .section-title {
     font-size: min(48px, 10vw);
     white-space: nowrap;
@@ -770,6 +899,11 @@ html.modal-open {
   }
 }
 
+
+/* =========================================================
+   ГАЛЕРЕЯ (страница gallery.html)
+   ========================================================= */
+
 .gallery-page {
   position: relative;
   grid-column: 1 / -1;
@@ -777,6 +911,8 @@ html.modal-open {
   box-sizing: border-box;
 }
 
+/* Заголовок спозиционирован от верха секции (padding на него не влияет),
+   низ букв чуть заходит на первый ряд карточек */
 .gallery-page .section-title {
   font-size: 72px;
   margin: 128px 0 0 24px;
@@ -833,6 +969,7 @@ html.modal-open {
   box-sizing: border-box;
 }
 
+/* Карточка сделана кнопкой, чтобы открывалась и с клавиатуры */
 .gallery-card {
   position: relative;
   display: block;
@@ -889,6 +1026,11 @@ html.modal-open {
   }
 }
 
+
+/* =========================================================
+   ПРОСМОТР КАРТИНКИ (модалка на странице галереи)
+   ========================================================= */
+
 .gallery-modal {
   position: fixed;
   inset: 0;
@@ -923,6 +1065,7 @@ html.modal-open {
   object-fit: contain;
 }
 
+/* Крестик крупный и заезжает на угол картинки */
 .gallery-modal-close {
   position: absolute;
   top: -22px;
@@ -997,6 +1140,8 @@ html.modal-open {
   }
 }
 
+
+/* Подпись под картинкой в просмотре */
 .gallery-modal-content.has-caption .gallery-modal-img {
   max-height: calc(85vh - 88px);
 }
@@ -1027,6 +1172,15 @@ html.modal-open {
   opacity: 0.7;
 }
 
+
+/* =========================================================
+   ЭСКИЗ И ФИНАЛ (ползунок сравнения)
+   ========================================================= */
+
+/* Слева сравнение, справа список работ, вплотную друг к другу.
+   Колонка сравнения не шире, чем картинка при высоте 70% экрана
+   (70vh × 2048/1448), список от 300 до 360px. Если на широком
+   мониторе остаётся место, весь блок встаёт по центру. */
 .process-wrap {
   width: 90vw;
   position: relative;
@@ -1040,6 +1194,8 @@ html.modal-open {
   gap: 12px;
 }
 
+/* Заголовок «Процесс» висит на углу самой картинки,
+   поэтому едет вместе с ней, когда блок встаёт по центру */
 .compare-holder {
   position: relative;
 }
@@ -1048,15 +1204,22 @@ html.modal-open {
   left: -5vw;
 }
 
+/* Место под сравнение: всегда одного размера, чтобы список справа не прыгал.
+   Пропорция как у большинства твоих работ (2048 × 1448), поэтому они
+   заполняют его целиком. */
 .compare-holder {
   width: 100%;
   aspect-ratio: 2048 / 1448;
   max-height: 70vh;
   container-type: size;
   display: grid;
+  /* по высоте прижато к верху, чтобы заголовок-наклейка всегда заходил на картинку */
   place-items: start center;
 }
 
+/* Сама рамка вписывается в место по пропорциям работы, ничего не обрезая:
+   вертикальная встаёт по центру, очень широкая по центру сверху вниз.
+   --ratio (ширина делить на высоту) ставит скрипт, когда картинка загрузится. */
 .compare {
   --pos: 50%;
   position: relative;
@@ -1077,10 +1240,12 @@ html.modal-open {
   transition: opacity var(--fast) var(--ease);
 }
 
+/* Плавная смена работы при выборе в списке */
 .compare.switching .compare-img {
   opacity: 0;
 }
 
+/* Правая колонка: кнопки листания сверху, под ними список */
 .process-side {
   position: relative;
 }
@@ -1121,11 +1286,16 @@ html.modal-open {
   outline-offset: 4px;
 }
 
+/* Дальше листать некуда */
 .process-page:disabled {
   opacity: 0.35;
   cursor: default;
 }
 
+/* Список: по высоте ровно как сравнение, видно пять работ.
+   Список выходит на 12px за края и внутри имеет такой же отступ:
+   так карточки стоят ровно по краю сравнения, а при наведении
+   увеличенной карточке и её рамке есть куда вылезти, и они не обрезаются. */
 .process-selector {
   position: absolute;
   inset: -12px;
@@ -1168,6 +1338,7 @@ html.modal-open {
   pointer-events: none;
 }
 
+/* Увеличивается поверх соседей, остальные карточки не двигаются */
 .process-thumb:hover {
   z-index: 2;
   opacity: 0.85;
@@ -1197,6 +1368,7 @@ html.modal-open {
     margin: -12px;
   }
 
+  /* На телефоне список идёт строкой под картинкой */
   .process-list {
     height: auto;
     flex-direction: row;
@@ -1211,8 +1383,15 @@ html.modal-open {
   }
 }
 
+/* Эскиз виден слева от ползунка */
 .compare-before {
   clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+/* Только для примера: делает из готовой работы «как будто эскиз».
+   Убери этот класс, когда вставишь настоящий эскиз. */
+.fake-sketch {
+  filter: grayscale(1) contrast(1.4) brightness(1.15);
 }
 
 .compare-line {
@@ -1269,6 +1448,7 @@ html.modal-open {
 .compare-label-before { left: 16px; }
 .compare-label-after  { right: 16px; }
 
+/* Невидимый ползунок поверх картинки: тянешь мышкой или стрелками */
 .compare-range {
   position: absolute;
   inset: 0;
@@ -1285,6 +1465,10 @@ html.modal-open {
 }
 
 
+/* =========================================================
+   ПРАЙС
+   ========================================================= */
+
 .price-wrap {
   width: 90vw;
   position: relative;
@@ -1300,6 +1484,9 @@ html.modal-open {
   gap: 12px;
 }
 
+/* Карточка: сверху картинка-пример во всю ширину, под ней текст.
+   Заголовок-наклейка «Прайс» налезает на угол первой картинки,
+   как в других разделах. */
 .price-card {
   border-radius: var(--radius-card);
   background: var(--card-bg);
@@ -1308,6 +1495,7 @@ html.modal-open {
   flex-direction: column;
 }
 
+/* Место под картинку-пример. Пока файла нет, видна заглушка «Пример» */
 .price-example {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -1325,6 +1513,8 @@ html.modal-open {
   object-fit: cover;
 }
 
+/* Текст растягивается до низа карточки, а цена прижата к низу,
+   поэтому цены стоят на одной линии, даже если описание длиннее */
 .price-body {
   flex: 1;
   padding: 20px 24px 24px;
@@ -1402,17 +1592,26 @@ html.modal-open {
     grid-template-columns: 1fr;
     gap: 8px;
   }
+
+  /* На телефоне списка сбоку нет, поэтому место под сравнение
+     просто повторяет пропорции работы */
   .compare-holder {
     aspect-ratio: var(--ratio, 1.4144);
   }
 }
 
 
+/* =========================================================
+   КОНТАКТЫ (футер)
+   ========================================================= */
+
+/* Отступы футера по бокам как у галерей, чтобы плашка стояла ровно под картинками */
 .site-footer {
   padding: 32px 5vw 24px;
   box-sizing: border-box;
 }
 
+/* Цветная плашка со скруглёнными углами. Цвет меняется в одном месте */
 .footer-box {
   --footer-bg: var(--accent-yellow);
   background: var(--footer-bg);
@@ -1472,6 +1671,10 @@ html.modal-open {
   }
 }
 
+
+/* =========================================================
+   СТРАНИЦА ПРОЕКТА (шаблон)
+   ========================================================= */
 
 .back-link {
   position: fixed;
@@ -1659,6 +1862,11 @@ html.modal-open {
     flex: 0 0 20vw;
   }
 }
+
+
+/* =========================================================
+   Меньше движения, если так выставлено в системе
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
