@@ -6,110 +6,86 @@
 <title>HTASta</title>
 <meta name="description" content="Портфолио художника: иллюстрация, концепт-арт.">
 <link rel="stylesheet" href="css/style.css">
-<svg style="display: none;">
+<link rel="preload" href="assets/fonts/comfortaa-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/oswald-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/oswald-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<svg style="display: none;" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24">
   <path d="M4 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
 </svg>
-</head>
-<body>
+
 <header class="site-header">
-  <nav class="menu" aria-label="Основная навигация">
-
-    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <div class="menu-items">
-      <!--<a href="#illustrations" class="menu-item" style="--menu-top:35px; --menu-left:190px;">
-        <span>Проэкты</span>
-      </a>-->
-      <a href="gallery.html" class="menu-item" style="--menu-top:100px; --menu-left:160px;">
-        <span>Галерея</span>
-      </a>
-      <!--<a href="#illustrations" class="menu-item" style="--menu-top:150px; --menu-left:70px;">
-        <span>3Д</span>
-      </a>-->
+  <nav class="site-nav" aria-label="Основная навигация">
+    <div class="nav-group nav-left">
+      <a href="index.html" class="nav-link" aria-current="page">Главная</a>
+      <a href="gallery.html" class="nav-link">Галерея</a>
     </div>
-
+    <div class="nav-group nav-right">
+      <a href="#price" class="nav-link">Прайс</a>
+    </div>
   </nav>
 </header>
 
 <main class="page-grid">
   <section class="about_me">
-    <h1 class="wiggle-title">Обо мне</h1>
-    <h2>2D-художник</h2>
-    <p>Рисую более шести лет, есть незаконченная художественная школа. Могу работать как в 2D графике, так и в 3D. Готова активно обучаться новому. Участвую в зинах (фанатское малотиражное издание с иллюстрациями по определённой тематике).</p>
+
+    <picture class="hero-bg" aria-hidden="true">
+      <source media="(max-width: 900px)" srcset="assets/background_mobile.png">
+      <img src="assets/background.png" alt="" fetchpriority="high">
+    </picture>
+
+    <div class="about-body">
+      <div class="signature">
+        <img alt="HTASta" src="assets/MineNick.svg">
+      </div>
+
+      <h1 class="about-title wiggle-title">Обо мне</h1>
+      <div class="about-plate">
+        <p class="about-role">2D-художник</p>
+        <p class="about-text">Рисую более шести лет. Могу работать как в 2D графике, так и в 3D. Готова активно обучаться новому. Участвую в зинах (фанатское малотиражное издание с иллюстрациями по определённой тематике).</p>
+      </div>
+      <ul class="skill-list" aria-label="Программы">
+        <li class="skill">Krita</li>
+        <li class="skill">Photoshop</li>
+        <li class="skill">Blender</li>
+        <li class="skill">Adobe Illustrator</li>
+      </ul>
+    </div>
+    <a href="#illustrations" class="scroll-hint" aria-label="К работам">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
   </section>
 
-   <!--<section class="project-images" id="projects">
-    <h1 class="section-title wiggle-title">Проекты</h1>
-    <div class="project-selector-wrap">
-      <div class="project-selector">
-        <a href="gallery.html?filter=illustration&open=illustration_1" class="illustration-card" aria-label="Открыть работу «Аманда» в галерее">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/illustration_1.webp" alt="Иллюстрация 1" onerror="this.style.display='none'">
-        </a>
-        <div class="illustration-card">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/illustration_2.webp" alt="Проект 2" onerror="this.style.display='none'">
-        </div>
-        <div class="illustration-card">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/illustration_3.webp" alt="Проект 3" onerror="this.style.display='none'">
-        </div>
-        <div class="illustration-card">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/illustration_1.webp" alt="Проект 1" onerror="this.style.display='none'">
-        </div>
-        <div class="illustration-card">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/illustration_2.webp" alt="Проект 2" onerror="this.style.display='none'">
-        </div>
-        <div class="illustration-card">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/illustration_2.webp" alt="Проект 2" onerror="this.style.display='none'">
-        </div>
-      </div>
-      <button class="selector-arrow" aria-label="Пролистать проекты">
-      <svg class="arrow-icon"><use href="#arrow"></use></svg>
-      </button>
-    </div>
-  </section>-->
-
   <section class="image-section" id="illustrations">
-    <h1 class="section-title wiggle-title">Иллюстрации</h1>
+    <h2 class="section-title wiggle-title">Иллюстрации</h2>
     <div class="illustration-gallery">
       <div class="gallery-row row-1">
-        <a href="gallery.html?filter=illustration&open=illustration_1" class="illustration-card" aria-label="Открыть работу «Аманда» в галерее">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/thumbs/illustration_1.webp" alt="Иллюстрация 1" onerror="this.style.display='none'">
+        <a href="gallery.html?filter=illustration&open=illustration_1" class="illustration-card">
+          <img class="illustration-img" src="assets/thumbs/illustration_01.jpg" alt="Аманда" loading="lazy" onerror="this.style.display='none'">
         </a>
         <a href="gallery.html?filter=illustration&open=illustration_2" class="illustration-card">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/thumbs/illustration_2.webp" alt="Иллюстрация 1" onerror="this.style.display='none'">
+          <img class="illustration-img" src="assets/thumbs/illustration_02.jpg" alt="Сэм" loading="lazy" onerror="this.style.display='none'">
         </a>
       </div>
 
       <div class="gallery-row row-2">
         <a href="gallery.html?filter=illustration&open=illustration_3" class="illustration-card">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/thumbs/illustration_3.webp" alt="Иллюстрация 1" onerror="this.style.display='none'">
+          <img class="illustration-img" src="assets/thumbs/illustration_03.jpg" alt="Иллюстрация 3" loading="lazy" onerror="this.style.display='none'">
         </a>
         <a href="gallery.html?filter=illustration&open=illustration_4" class="illustration-card">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/thumbs/illustration_4.webp" alt="Иллюстрация 1" onerror="this.style.display='none'">
+          <img class="illustration-img" src="assets/thumbs/illustration_04.jpg" alt="Иллюстрация 4" loading="lazy" onerror="this.style.display='none'">
         </a>
       </div>
 
       <div class="gallery-row row-3">
         <a href="gallery.html?filter=illustration&open=illustration_5" class="illustration-card">
-          <span class="photo-label">Фото</span>
-          <img class="illustration-img" src="assets/thumbs/illustration_5.webp" alt="Иллюстрация 1" onerror="this.style.display='none'">
+          <img class="illustration-img" src="assets/thumbs/illustration_05.jpg" alt="Иллюстрация 5" loading="lazy" onerror="this.style.display='none'">
         </a>
-        <a href="gallery.html?filter=illustration" class="illustration-card card-link" aria-label="Перейти в галерею иллюстраций">
+        <a href="gallery.html?filter=illustration" class="illustration-card card-link">
           <span class="card-link-text">В галерею</span>
           <svg class="card-link-arrow arrow-icon" aria-hidden="true"><use href="#arrow"></use></svg>
         </a>
@@ -118,41 +94,142 @@
   </section>
 
   <section class="image-section" id="concept">
-    <h1 class="section-title wiggle-title">Концепт-арт</h1>
+    <h2 class="section-title wiggle-title">Концепт-арт</h2>
     <div class="illustration-gallery concept-gallery">
-        <div class="gallery-row concept-row-mosaic">
-          <a href="gallery.html?filter=concept&open=concept_01" class="illustration-card">
-            <span class="photo-label">Фото</span>
-            <img class="illustration-img" src="assets/thumbs/concept_01.webp" alt="Концепт 1" onerror="this.style.display='none'">
-          </a>
-          <a href="gallery.html?filter=concept&open=concept_02" class="illustration-card">
-            <span class="photo-label">Фото</span>
-            <img class="illustration-img" src="assets/thumbs/concept_02.webp" alt="Концепт 2" onerror="this.style.display='none'">
-          </a>
-          <a href="gallery.html?filter=concept&open=concept_03" class="illustration-card">
-            <span class="photo-label">Фото</span>
-            <img class="illustration-img" src="assets/thumbs/concept_03.webp" alt="Концепт 3" onerror="this.style.display='none'">
-          </a>
+      <div class="gallery-row concept-row-mosaic">
+        <a href="gallery.html?filter=concept&open=concept_07" class="illustration-card">
+          <img class="illustration-img" src="assets/thumbs/concept_07.jpg" alt="Концепт 1" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <a href="gallery.html?filter=concept&open=concept_10" class="illustration-card">
+          <img class="illustration-img" src="assets/thumbs/concept_10.jpg" alt="Концепт 2" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <a href="gallery.html?filter=concept&open=concept_03" class="illustration-card">
+          <img class="illustration-img" src="assets/thumbs/concept_03.jpg" alt="Концепт 3" loading="lazy" onerror="this.style.display='none'">
+        </a>
+      </div>
+      <div class="gallery-row concept-row-banner">
+        <a href="gallery.html?filter=concept&open=concept_04" class="illustration-card">
+          <img class="illustration-img" src="assets/thumbs/concept_04.jpg" alt="Концепт 4" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <a href="gallery.html?filter=concept&open=concept_05" class="illustration-card">
+          <img class="illustration-img" src="assets/thumbs/concept_05.jpg" alt="Концепт 5" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <a href="gallery.html?filter=concept" class="illustration-card card-link">
+          <span class="card-link-text">В галерею</span>
+          <svg class="card-link-arrow arrow-icon" aria-hidden="true"><use href="#arrow"></use></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="image-section" id="process">
+    <div class="process-wrap">
+      <div class="compare-holder">
+        <h2 class="section-title wiggle-title">Процесс</h2>
+        <div class="compare">
+          <img class="compare-img compare-after" alt="Готовая работа" loading="lazy">
+          <img class="compare-img compare-before" alt="Эскиз" loading="lazy">
+          <span class="compare-label compare-label-before">Эскиз</span>
+          <span class="compare-label compare-label-after">Финал</span>
+          <span class="compare-line" aria-hidden="true"></span>
+          <span class="compare-knob" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить эскиз и готовую работу">
         </div>
-        <div class="gallery-row concept-row-banner">
-          <a href="gallery.html?filter=concept&open=concept_04" class="illustration-card">
-            <span class="photo-label">Фото</span>
-            <img class="illustration-img" src="assets/thumbs/concept_04.webp" alt="Концепт 4" onerror="this.style.display='none'">
-          </a>
-          <a href="gallery.html?filter=concept&open=concept_05" class="illustration-card">
-            <span class="photo-label">Фото</span>
-            <img class="illustration-img" src="assets/thumbs/concept_05.webp" alt="Концепт 4" onerror="this.style.display='none'">
-          </a>
-          <a href="gallery.html?filter=concept" class="illustration-card card-link" aria-label="Перейти в галерею концепт-арта">
-            <span class="card-link-text">В галерею</span>
-            <svg class="card-link-arrow arrow-icon" aria-hidden="true"><use href="#arrow"></use></svg>
-          </a>
+      </div>
+
+      <div class="process-side">
+        <div class="process-controls">
+          <button class="process-page process-prev" aria-label="Предыдущие работы">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="process-page process-next" aria-label="Следующие работы">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
+        <div class="process-selector">
+          <div class="process-list">
+            <button class="process-thumb active" data-title="Остин" data-before="assets/process_02.jpg" data-after="assets/illustration_02.jpg">
+              <img src="assets/thumbs/illustration_02.jpg" alt="Остин" loading="lazy">
+            </button>
+             <button class="process-thumb" data-title="Мира" data-before="assets/process_10.jpg" data-after="assets/illustration_10.jpg">
+              <img src="assets/thumbs/illustration_10.jpg" alt="Мира" loading="lazy">
+            </button>
+            <button class="process-thumb" data-title="Ник и Харви" data-before="assets/process_03.jpg" data-after="assets/illustration_03.jpg">
+              <img src="assets/thumbs/illustration_03.jpg" alt="Ник и Харви на тыквеный спас" loading="lazy">
+            </button>
+            <button class="process-thumb" data-title="Гаврид" data-before="assets/process_05.jpg" data-after="assets/illustration_05.jpg">
+              <img src="assets/thumbs/illustration_05.jpg" alt="Гаврид" loading="lazy">
+            </button>
+            <button class="process-thumb" data-title="Сэм и Ник" data-before="assets/process_06.jpg" data-after="assets/illustration_06.jpg">
+              <img src="assets/thumbs/illustration_06.jpg" alt="Сэм и Ник" loading="lazy">
+            </button>
+            <button class="process-thumb" data-title="Молодой Сэм" data-before="assets/process_07.jpg" data-after="assets/illustration_07.jpg">
+              <img src="assets/thumbs/illustration_07.jpg" alt="Молодой Сэм" loading="lazy">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="image-section" id="price">
+    <h2 class="section-title wiggle-title">Прайс</h2>
+    <div class="price-wrap">
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-example">
+            <span class="photo-label">Пример</span>
+            <img src="assets/thumbs/price_sketch.jpg" alt="Пример скетча" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="price-body">
+            <h3 class="price-name">Скетч</h3>
+            <p class="price-desc">Набросок персонажа без цвета</p>
+            <p class="price-cost">от 500₽</p>
+          </div>
+        </div>
+        <div class="price-card">
+          <div class="price-example">
+            <span class="photo-label">Пример</span>
+            <img src="assets/thumbs/concept_07.jpg" alt="Пример концепта персонажа" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="price-body">
+            <h3 class="price-name">Концепт персонажа</h3>
+            <p class="price-desc">Персонаж с нескольких сторон и детали одежды</p>
+            <p class="price-cost">от 1000₽</p>
+          </div>
+        </div>
+        <div class="price-card">
+          <div class="price-example">
+            <span class="photo-label">Пример</span>
+            <img src="assets/thumbs/illustration_11.jpg" alt="Пример иллюстрации" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="price-body">
+            <h3 class="price-name">Иллюстрация</h3>
+            <p class="price-desc">Готовая работа в цвете с фоном</p>
+            <p class="price-cost">от 2000₽</p>
+          </div>
+        </div>
+      </div>
+      <div class="price-footer">
+        <p class="price-note">Цены примерные. Точная стоимость рассчитывается в лс.</p>
+        <a href="https://t.me/STARPAtt" class="price-cta">Написать в Telegram</a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer"></footer>
+<footer class="site-footer" id="contacts">
+  <div class="footer-box">
+    <nav class="contact-list" aria-label="Контакты">
+      <a href="https://t.me/STARPAtt" class="contact-link">Telegram</a>
+      <a href="https://vk.com/htasta" class="contact-link">ВКонтакте</a>
+      <a href="mailto:starpattpainter%40gmail.com?subject=%D0%97%D0%B0%D0%BA%D0%B0%D0%B7%20%D0%BD%D0%B0%20%D1%80%D0%B8%D1%81%D1%83%D0%BD%D0%BE%D0%BA" class="contact-link">Почта</a>
+    </nav>
+    <p class="footer-copy">© HTASta, 2026</p>
+  </div>
+</footer>
 
 <script src="js/main.js"></script>
 </body>

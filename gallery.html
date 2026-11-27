@@ -3,32 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Галерея — HTASta</title>
+<title>Галерея | HTASta</title>
+<meta name="description" content="Галерея работ: иллюстрации и концепт-арт.">
 <link rel="stylesheet" href="css/style.css">
-<svg style="display: none;">
+<link rel="preload" href="assets/fonts/oswald-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/oswald-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<svg style="display: none;" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24">
   <path d="M4 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
 </svg>
-</head>
-<body>
+
 <header class="site-header">
-  <nav class="menu" aria-label="Основная навигация">
-    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="menu-items">
-      <a href="index.html" class="menu-item" style="--menu-top:100px; --menu-left:160px;">
-        <span>Главная</span>
-      </a>
-      <!--<a href="index.html#projects" class="menu-item" style="--menu-top:35px; --menu-left:190px;">
-        <span>Проэкты</span>
-      </a>
-      <a href="#" class="menu-item" style="--menu-top:150px; --menu-left:70px;">
-        <span>3Д</span>
-      </a>-->
+  <nav class="site-nav" aria-label="Основная навигация">
+    <div class="nav-group nav-left">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="gallery.html" class="nav-link" aria-current="page">Галерея</a>
+    </div>
+    <div class="nav-group nav-right">
+      <a href="index.html#price" class="nav-link">Прайс</a>
     </div>
   </nav>
 </header>
@@ -38,100 +34,124 @@
     <h1 class="section-title wiggle-title">Галерея</h1>
     <div class="gallery-filters">
       <button class="filter-btn" data-filter="all">Все</button>
-      <button class="filter-btn" data-filter="illustration">Иллюстрация</button>
-      <button class="filter-btn" data-filter="concept">Концепт</button>
+      <button class="filter-btn" data-filter="illustration">Иллюстрации</button>
+      <button class="filter-btn" data-filter="concept">Концепт-арт</button>
     </div>
     <div class="gallery-grid">
-      <div class="gallery-card" data-category="illustration" data-id="illustration_1">
-        <img class="gallery-img" src="assets/thumbs/illustration_1.webp" data-full="assets/illustration_1.webp"alt="Аманда" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="illustration" data-id="illustration_2">
-        <img class="gallery-img" src="assets/thumbs/illustration_2.webp" data-full="assets/illustration_2.webp" alt="Сэм" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="illustration" data-id="illustration_3">
-        <img class="gallery-img" src="assets/thumbs/illustration_3.webp" data-full="assets/illustration_3.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="illustration" data-id="illustration_4">
-        <img class="gallery-img" src="assets/thumbs/illustration_4.webp" data-full="assets/illustration_4.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="illustration" data-id="illustration_5">
-        <img class="gallery-img" src="assets/thumbs/illustration_5.webp" data-full="assets/illustration_5.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="illustration" data-id="illustration_6">
-        <img class="gallery-img" src="assets/thumbs/illustration_6.webp" data-full="assets/illustration_6.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="illustration" data-id="illustration_7">
-        <img class="gallery-img" src="assets/thumbs/illustration_7.webp" data-full="assets/illustration_7.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_01">
-        <img class="gallery-img" src="assets/thumbs/concept_01.webp" data-full="assets/concept_01.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_02">
-        <img class="gallery-img" src="assets/thumbs/concept_02.webp" data-full="assets/concept_02.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_03">
-        <img class="gallery-img" src="assets/thumbs/concept_03.webp" data-full="assets/concept_03.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_04">
-        <img class="gallery-img" src="assets/thumbs/concept_04.webp" data-full="assets/concept_04.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_05">
-        <img class="gallery-img" src="assets/thumbs/concept_05.webp" data-full="assets/concept_05.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_06">
-        <img class="gallery-img" src="assets/thumbs/concept_06.webp" data-full="assets/concept_06.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_07">
-        <img class="gallery-img" data-full="assets/thumbs/concept_07.webp" src="assets/concept_07.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_08">
-        <img class="gallery-img" data-full="assets/thumbs/concept_08.webp" src="assets/concept_08.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_09">
-        <img class="gallery-img" data-full="assets/thumbs/concept_09.webp" src="assets/concept_09.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_10">
-        <img class="gallery-img" data-full="assets/thumbs/concept_10.webp" src="assets/concept_10.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_11">
-        <img class="gallery-img" data-full="assets/thumbs/concept_11.webp" src="assets/concept_11.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_12">
-        <img class="gallery-img" data-full="assets/thumbs/concept_12.webp" src="assets/concept_12.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_13">
-        <img class="gallery-img" data-full="assets/thumbs/concept_13.webp" src="assets/concept_13.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_14">
-        <img class="gallery-img" data-full="assets/thumbs/concept_14.webp" src="assets/concept_14.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_15">
-        <img class="gallery-img" data-full="assets/thumbs/concept_15.webp" src="assets/concept_15.webp" alt="" onerror="this.style.display='none'">
-      </div>
-      <div class="gallery-card" data-category="concept" data-id="concept_16">
-        <img class="gallery-img" src="assets/thumbs/concept_16.webp" data-full="assets/concept_16.webp" alt="" onerror="this.style.display='none'">
-      </div>
+      <button class="gallery-card" data-category="illustration" data-id="illustration_1" data-title="Аманда" data-info="Год. Пара слов о работе: для кого или для чего рисовала">
+        <img class="gallery-img" src="assets/thumbs/illustration_01.jpg" data-full="assets/illustration_01.jpg" alt="Аманда" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="illustration" data-id="illustration_2" data-title="Сэм" data-info="Год. Пара слов о работе: для кого или для чего рисовала">
+        <img class="gallery-img" src="assets/thumbs/illustration_02.jpg" data-full="assets/illustration_02.jpg" alt="Сэм" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="illustration" data-id="illustration_3">
+        <img class="gallery-img" src="assets/thumbs/illustration_03.jpg" data-full="assets/illustration_03.jpg" alt="Иллюстрация 3" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="illustration" data-id="illustration_4">
+        <img class="gallery-img" src="assets/thumbs/illustration_04.jpg" data-full="assets/illustration_04.jpg" alt="Иллюстрация 4" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="illustration" data-id="illustration_5">
+        <img class="gallery-img" src="assets/thumbs/illustration_05.jpg" data-full="assets/illustration_05.jpg" alt="Иллюстрация 5" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="illustration" data-id="illustration_6">
+        <img class="gallery-img" src="assets/thumbs/illustration_06.jpg" data-full="assets/illustration_06.jpg" alt="Иллюстрация 6" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="illustration" data-id="illustration_7">
+        <img class="gallery-img" src="assets/thumbs/illustration_07.jpg" data-full="assets/illustration_07.jpg" alt="Иллюстрация 7" loading="lazy" onerror="this.style.display='none'">
+      </button>
+       <button class="gallery-card" data-category="illustration" data-id="illustration_8">
+        <img class="gallery-img" src="assets/thumbs/illustration_08.jpg" data-full="assets/illustration_08.jpg" alt="Иллюстрация 8" loading="lazy" onerror="this.style.display='none'">
+      </button>
+       <button class="gallery-card" data-category="illustration" data-id="illustration_9">
+        <img class="gallery-img" src="assets/thumbs/illustration_09.jpg" data-full="assets/illustration_09.jpg" alt="Иллюстрация 9" loading="lazy" onerror="this.style.display='none'">
+      </button>
+       <button class="gallery-card" data-category="illustration" data-id="illustration_10">
+        <img class="gallery-img" src="assets/thumbs/illustration_10.jpg" data-full="assets/illustration_10.jpg" alt="Иллюстрация 10" loading="lazy" onerror="this.style.display='none'">
+      </button>
+       <button class="gallery-card" data-category="illustration" data-id="illustration_11">
+        <img class="gallery-img" src="assets/thumbs/illustration_11.jpg" data-full="assets/illustration_11.jpg" alt="Иллюстрация 11" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_01">
+        <img class="gallery-img" src="assets/thumbs/concept_01.jpg" data-full="assets/concept_01.jpg" alt="Концепт 1" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_02">
+        <img class="gallery-img" src="assets/thumbs/concept_02.jpg" data-full="assets/concept_02.jpg" alt="Концепт 2" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_03">
+        <img class="gallery-img" src="assets/thumbs/concept_03.jpg" data-full="assets/concept_03.jpg" alt="Концепт 3" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_04">
+        <img class="gallery-img" src="assets/thumbs/concept_04.jpg" data-full="assets/concept_04.jpg" alt="Концепт 4" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_05">
+        <img class="gallery-img" src="assets/thumbs/concept_05.jpg" data-full="assets/concept_05.jpg" alt="Концепт 5" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_06">
+        <img class="gallery-img" src="assets/thumbs/concept_06.jpg" data-full="assets/concept_06.jpg" alt="Концепт 6" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_07">
+        <img class="gallery-img" src="assets/thumbs/concept_07.jpg" data-full="assets/concept_07.jpg" alt="Концепт 7" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_08">
+        <img class="gallery-img" src="assets/thumbs/concept_08.jpg" data-full="assets/concept_08.jpg" alt="Концепт 8" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_09">
+        <img class="gallery-img" src="assets/thumbs/concept_09.jpg" data-full="assets/concept_09.jpg" alt="Концепт 9" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_10">
+        <img class="gallery-img" src="assets/thumbs/concept_10.jpg" data-full="assets/concept_10.jpg" alt="Концепт 10" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_11">
+        <img class="gallery-img" src="assets/thumbs/concept_11.jpg" data-full="assets/concept_11.jpg" alt="Концепт 11" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_12">
+        <img class="gallery-img" src="assets/thumbs/concept_12.jpg" data-full="assets/concept_12.jpg" alt="Концепт 12" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_13">
+        <img class="gallery-img" src="assets/thumbs/concept_13.jpg" data-full="assets/concept_13.jpg" alt="Концепт 13" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_14">
+        <img class="gallery-img" src="assets/thumbs/concept_14.jpg" data-full="assets/concept_14.jpg" alt="Концепт 14" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_15">
+        <img class="gallery-img" src="assets/thumbs/concept_15.jpg" data-full="assets/concept_15.jpg" alt="Концепт 15" loading="lazy" onerror="this.style.display='none'">
+      </button>
+      <button class="gallery-card" data-category="concept" data-id="concept_16">
+        <img class="gallery-img" src="assets/thumbs/concept_16.jpg" data-full="assets/concept_16.jpg" alt="Концепт 16" loading="lazy" onerror="this.style.display='none'">
+      </button>
     </div>
   </section>
 </main>
 
-<div class="gallery-modal" id="galleryModal" aria-hidden="true">
+<div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-label="Просмотр работы" aria-hidden="true">
   <div class="gallery-modal-overlay"></div>
   <button class="gallery-modal-nav gallery-modal-prev" aria-label="Предыдущая работа">
-    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <div class="gallery-modal-content">
     <button class="gallery-modal-close" aria-label="Закрыть">
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
     </button>
     <img class="gallery-modal-img" src="" alt="">
+    <div class="gallery-modal-caption" hidden>
+      <p class="gallery-modal-title"></p>
+      <p class="gallery-modal-info"></p>
+    </div>
   </div>
   <button class="gallery-modal-nav gallery-modal-next" aria-label="Следующая работа">
-    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 </div>
-
-<footer class="site-footer"></footer>
+<footer class="site-footer" id="contacts">
+  <div class="footer-box">
+    <nav class="contact-list" aria-label="Контакты">
+      <a href="#" class="contact-link">Telegram</a>
+      <a href="#" class="contact-link">ВКонтакте</a>
+      <a href="#" class="contact-link">Почта</a>
+    </nav>
+    <p class="footer-copy">© HTASta, 2026</p>
+  </div>
+</footer>
 
 <script src="js/main.js"></script>
 </body>
